@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+
+left to right direction
+skinparam linetype ortho
+
+package "Controllers" {
+  class Application <<RestController>>
+  class SoftwareEngineerController <<RestController>>
+}
+
+package "Service Implementations" {
+  class AiService <<Service>>
+  class SoftwareEngineerService <<Service>>
+}
+
+package Repositories {
+  interface SoftwareEngineerRepository <<Repository>>
+}
+
+package "Domain Entities" {
+  class SoftwareEngineer <<Entity>>
+}
+
+package "External Integrations" {
+  class ChatClient_Builder <<External>>
+}
+
+SoftwareEngineerController --> SoftwareEngineerService : uses
+SoftwareEngineerService --> AiService : uses
+SoftwareEngineerRepository --> SoftwareEngineer : manages
+ChatClient_Builder --> AiService : consumes
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+
+top to bottom direction
+
+actor "System user" as User
+
+rectangle "Software Engineers" {
+  usecase UC_List as "List Software Engineers"
+  usecase UC_Get as "Get Software Engineer"
+  usecase UC_Create as "Create Software Engineer"
+  usecase UC_Delete as "Delete Software Engineer"
+  usecase UC_Update as "Update Software Engineer"
+}
+
+rectangle "Application" {
+  usecase UC_Greet as "Get Greeting"
+}
+
+User --> UC_List
+User --> UC_Get
+User --> UC_Create
+User --> UC_Delete
+User --> UC_Update
+User --> UC_Greet
+@enduml
